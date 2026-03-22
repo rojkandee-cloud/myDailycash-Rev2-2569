@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --bg-gradient: linear-gradient(to top right, #d4af37, #556b2f);
+  --glass-bg: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --text-color: #000000;
+}
+
+.theme-gold {
+  --bg-gradient: linear-gradient(to top right, #d4af37, #556b2f);
+}
+.theme-blue {
+  --bg-gradient: linear-gradient(to top right, #1e3a8a, #3b82f6);
+  --text-color: #ffffff;
+}
+.theme-purple {
+  --bg-gradient: linear-gradient(to top right, #4c1d95, #8b5cf6);
+  --text-color: #ffffff;
+}
+.theme-rose {
+  --bg-gradient: linear-gradient(to top right, #881337, #f43f5e);
+  --text-color: #ffffff;
+}
+.theme-emerald {
+  --bg-gradient: linear-gradient(to top right, #064e3b, #10b981);
+  --text-color: #ffffff;
+}
+
+.light-theme {
+  --bg-gradient: linear-gradient(to top right, #f8f9fa, #e9ecef);
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --text-color: #1a1a1a;
+}
+
+.light-theme.theme-gold {
+  --bg-gradient: linear-gradient(to top right, #fef08a, #fef9c3);
+}
+.light-theme.theme-blue {
+  --bg-gradient: linear-gradient(to top right, #bfdbfe, #eff6ff);
+}
+.light-theme.theme-purple {
+  --bg-gradient: linear-gradient(to top right, #e9d5ff, #faf5ff);
+}
+.light-theme.theme-rose {
+  --bg-gradient: linear-gradient(to top right, #fecdd3, #fff1f2);
+}
+.light-theme.theme-emerald {
+  --bg-gradient: linear-gradient(to top right, #a7f3d0, #ecfdf5);
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  color: var(--text-color);
+  transition: color 0.3s ease, background 0.3s ease;
+}
+
+body {
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  transition: background 0.3s ease;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  transition: background 0.3s ease, border 0.3s ease;
+}
+
+.compact-text {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+

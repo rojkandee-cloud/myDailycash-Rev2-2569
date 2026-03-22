@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "Transaction": {
+      "title": "Transaction",
+      "description": "A record of income or expense",
+      "type": "object",
+      "properties": {
+        "docNumber": { "type": "string", "description": "Auto-generated document number" },
+        "timestamp": { "type": "number", "description": "UTC+7 timestamp" },
+        "type": { "type": "string", "enum": ["รายรับ", "รายจ่าย"], "description": "Income or Expense" },
+        "userType": { "type": "string", "enum": ["พระภิกษุ", "บุคคลทั่วไป"], "description": "Monk or General User" },
+        "category": { "type": "string", "description": "Transaction category" },
+        "description": { "type": "string", "description": "Details of the transaction" },
+        "amount": { "type": "number", "description": "Amount in THB" },
+        "activityImage": { "type": "string", "description": "Base64 encoded activity image" },
+        "documentImage": { "type": "string", "description": "Base64 encoded document image" },
+        "status": { "type": "string", "enum": ["รอตรวจสอบ", "รับเรียบร้อยแล้ว", "ยังไม่ได้รับ"], "description": "Transaction status" },
+        "authorUid": { "type": "string", "description": "UID of the user who created the record" }
+      },
+      "required": ["docNumber", "timestamp", "type", "userType", "category", "amount", "status", "authorUid"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "User's name" },
+        "type": { "type": "string", "enum": ["พระภิกษุ", "บุคคลทั่วไป"], "description": "Monk or General User" },
+        "email": { "type": "string", "description": "User's email" },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "User's role" }
+      },
+      "required": ["name", "type", "email", "role"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Custom transaction category",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Category name" },
+        "type": { "type": "string", "enum": ["รายรับ", "รายจ่าย"], "description": "Income or Expense" },
+        "userType": { "type": "string", "enum": ["พระภิกษุ", "บุคคลทั่วไป"], "description": "Monk or General User" },
+        "authorUid": { "type": "string", "description": "UID of the user who created the category" }
+      },
+      "required": ["name", "type", "userType", "authorUid"]
+    }
+  },
+  "firestore": {
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Collection of all daily cash transactions"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Collection of user profiles"
+    },
+    "/categories/{categoryId}": {
+      "schema": "Category",
+      "description": "Collection of custom categories"
+    }
+  }
+}

@@ -39,6 +39,7 @@ export interface UserProfile {
   type: UserType;
   email: string;
   role: 'admin' | 'user';
+  status?: 'active' | 'suspended';
 }
 
 export interface Category {

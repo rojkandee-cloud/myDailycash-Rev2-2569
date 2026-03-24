@@ -25,10 +25,17 @@ export const formatCurrency = (amount: number) => {
   }).format(amount).replace('฿', '฿ ');
 };
 
-export const formatThaiDate = (timestamp: number) => {
-  const date = new Date(timestamp);
-  const year = date.getFullYear() + 543;
-  return `${format(date, 'dd/MM', { locale: th })}/${year} ${format(date, 'HH:mm')}`;
+export const formatThaiDate = (timestamp: number | Date) => {
+  const date = timestamp instanceof Date ? timestamp : new Date(timestamp);
+  return new Intl.DateTimeFormat('th-TH', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: 'Asia/Bangkok'
+  }).format(date);
 };
 
 export const getThaiYear = (date: Date) => {
@@ -137,8 +144,13 @@ export const speak = async (text: string) => {
           // Fallback to browser TTS
         }
       }
-    } catch (error) {
-      console.error('Gemini TTS API call failed:', error);
+    } catch (error: any) {
+      // If it's a quota error (429), log a warning instead of a full error
+      if (error?.message?.includes('429') || error?.status === 'RESOURCE_EXHAUSTED') {
+        console.warn('Gemini TTS quota exceeded, falling back to browser TTS.');
+      } else {
+        console.error('Gemini TTS API call failed:', error);
+      }
     }
   }
 

@@ -31,6 +31,20 @@
   --bg-gradient: linear-gradient(to top right, #064e3b, #10b981);
   --text-color: #ffffff;
 }
+.theme-orange {
+  --bg-gradient: linear-gradient(to top right, #7c2d12, #f97316);
+  --text-color: #ffffff;
+}
+.theme-cream {
+  --bg-gradient: linear-gradient(to top right, #451a03, #d97706);
+  --text-color: #ffffff;
+}
+.theme-glass {
+  --bg-gradient: linear-gradient(to top right, #0f172a, #334155);
+  --text-color: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
 
 .light-theme {
   --bg-gradient: linear-gradient(to top right, #f8f9fa, #e9ecef);
@@ -54,6 +68,17 @@
 .light-theme.theme-emerald {
   --bg-gradient: linear-gradient(to top right, #a7f3d0, #ecfdf5);
 }
+.light-theme.theme-orange {
+  --bg-gradient: linear-gradient(to top right, #ffedd5, #fff7ed);
+}
+.light-theme.theme-cream {
+  --bg-gradient: linear-gradient(to top right, #fef3c7, #fffbeb);
+}
+.light-theme.theme-glass {
+  --bg-gradient: linear-gradient(to top right, #f8fafc, #ffffff);
+  --glass-bg: rgba(255, 255, 255, 0.4);
+  --glass-border: rgba(0, 0, 0, 0.05);
+}
 
 html, body, #root {
   height: 100%;
@@ -61,6 +86,12 @@ html, body, #root {
   padding: 0;
   color: var(--text-color);
   transition: color 0.3s ease, background 0.3s ease;
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+html::-webkit-scrollbar, body::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -80,5 +111,16 @@ body {
 .compact-text {
   font-size: 0.875rem;
   line-height: 1.25rem;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
 }
 

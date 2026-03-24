@@ -24,6 +24,7 @@
 //   - type: string (required, enum: ["พระภิกษุ", "บุคคลทั่วไป"]) - Monk or General User
 //   - email: string (required) - User's email
 //   - role: string (required, enum: ["admin", "user"]) - User's role
+//   - status: string (optional, enum: ["active", "suspended"]) - User's status
 //
 // Collection: categories
 // Document ID: {categoryId}
@@ -90,19 +91,20 @@ service cloud.firestore {
              data.category is string && data.category.size() < 100 &&
              data.amount is number && data.amount >= 0 &&
              data.status in ['รอตรวจสอบ', 'รับเรียบร้อยแล้ว', 'ยังไม่ได้รับ'] &&
-             data.authorUid is string && data.authorUid == request.auth.uid &&
+             data.authorUid is string &&
              (!('description' in data) || (data.description is string && data.description.size() < 1000)) &&
              (!('activityImage' in data) || (data.activityImage is string && data.activityImage.size() < 1500000)) &&
              (!('documentImage' in data) || (data.documentImage is string && data.documentImage.size() < 1500000));
     }
 
     function isValidUser(data) {
-      return hasOnlyAllowedFields(['name', 'type', 'email', 'role']) &&
+      return hasOnlyAllowedFields(['name', 'type', 'email', 'role', 'status']) &&
              hasRequiredFields(['name', 'type', 'email', 'role']) &&
              data.name is string && data.name.size() > 0 && data.name.size() < 100 &&
              data.type in ['พระภิกษุ', 'บุคคลทั่วไป'] &&
              data.email is string && isValidEmail(data.email) &&
-             data.role in ['admin', 'user'];
+             data.role in ['admin', 'user'] &&
+             (!('status' in data) || data.status in ['active', 'suspended']);
     }
 
     function isValidCategory(data) {
@@ -111,7 +113,7 @@ service cloud.firestore {
              data.name is string && data.name.size() > 0 && data.name.size() < 100 &&
              data.type in ['รายรับ', 'รายจ่าย'] &&
              data.userType in ['พระภิกษุ', 'บุคคลทั่วไป'] &&
-             data.authorUid is string && data.authorUid == request.auth.uid;
+             data.authorUid is string;
     }
 
     // ===============================================================
@@ -128,17 +130,17 @@ service cloud.firestore {
 
     match /transactions/{transactionId} {
       allow read: if isDocOwner() || isAdmin();
-      allow create: if isAuthenticated() && isValidTransaction(request.resource.data);
+      allow create: if isAuthenticated() && isValidTransaction(request.resource.data) && request.resource.data.authorUid == request.auth.uid;
       allow update: if (isDocOwner() || isAdmin()) && isValidTransaction(request.resource.data) &&
-                      request.resource.data.authorUid == resource.data.authorUid;
+                      (!('authorUid' in resource.data) || request.resource.data.authorUid == resource.data.authorUid);
       allow delete: if isDocOwner() || isAdmin();
     }
 
     match /categories/{categoryId} {
       allow read: if isDocOwner() || isAdmin();
-      allow create: if isAuthenticated() && isValidCategory(request.resource.data);
+      allow create: if isAuthenticated() && isValidCategory(request.resource.data) && request.resource.data.authorUid == request.auth.uid;
       allow update: if (isDocOwner() || isAdmin()) && isValidCategory(request.resource.data) &&
-                      request.resource.data.authorUid == resource.data.authorUid;
+                      (!('authorUid' in resource.data) || request.resource.data.authorUid == resource.data.authorUid);
       allow delete: if isDocOwner() || isAdmin();
     }
   }
